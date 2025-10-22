@@ -19,8 +19,17 @@ func getCamelName(name string) string {
 	// if !config.GetSingularTable() { // If the table name plural is globally disabled.如果全局禁用表名复数
 	// 	return mybigcamel.Marshal(strings.TrimSuffix(name, "s"))
 	// }
+	words := strings.Split(name, "_")
 
-	return mybigcamel.Marshal(strings.ToLower(name))
+	// 第一个单词首字母小写
+	for i := 0; i < len(words); i++ {
+		// 将每个单词的首字母大写
+		words[i] = strings.Title(words[i])
+	}
+
+	// 将所有单词连接为一个字符串，形成 camelCase
+	return strings.Join(words, "")
+	//return mybigcamel.Marshal(strings.ToLower(name))
 }
 
 // titleCase title case.首字母大写

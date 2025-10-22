@@ -217,6 +217,11 @@ func (m *_Model) genTableElement(cols []ColumnsInfo) (el []genstruct.GenElement)
 				}
 			}
 
+			tmp.AddTag("xml", mybigcamel.UnSmallMarshal(mybigcamel.Marshal(v.Name)))
+			tmp.AddTag("uri", mybigcamel.UnSmallMarshal(mybigcamel.Marshal(v.Name)))
+			tmp.AddTag("form", mybigcamel.UnSmallMarshal(mybigcamel.Marshal(v.Name)))
+			tmp.AddTag("swaggertype", getSwaggerType(getTypeName(v.Type, v.IsNull)))
+
 		}
 
 		tmp.ColumnName = v.Name // 列名
@@ -453,4 +458,34 @@ func (m *_Model) generateFunc() (genOut []GenOutInfo) {
 	}
 
 	return
+}
+
+var ColToSwagger = map[string]string{
+	"tinyint":    "integer",
+	"smallint":   "integer",
+	"mediumint":  "integer",
+	"int":        "integer",
+	"integer":    "integer",
+	"bigint":     "string",
+	"float":      "number",
+	"double":     "number",
+	"decimal":    "string",
+	"bit":        "boolean",
+	"char":       "string",
+	"varchar":    "string",
+	"tinytext":   "string",
+	"text":       "string",
+	"mediumtext": "string",
+	"longtext":   "string",
+	"date":       "string",
+	"datetime":   "string",
+	"timestamp":  "string",
+}
+
+func getSwaggerType(t string) string {
+
+	if has, ok := ColToSwagger[t]; ok {
+		return has
+	}
+	return "string"
 }
